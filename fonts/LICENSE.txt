@@ -1,0 +1,3 @@
+Figtree and Source Serif 4, served from this folder, are licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org). Figtree: Copyright the Figtree Project Authors. Source Serif: Copyright Adobe.
+Downloaded from Google Fonts (fonts.gstatic.com) on 2026-12-13, Latin subset.

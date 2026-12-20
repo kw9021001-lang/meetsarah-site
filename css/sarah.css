@@ -1,0 +1,82 @@
+/* Sarah landing page: overrides on top of base.css (the earlier approved build) */
+html{scroll-behavior:smooth}
+a.btn,a.start-voice,a.photo-card{text-decoration:none}
+
+/* header: wider buttons for the new wording */
+@media (width>=700px){
+  .header .nav__actions .btn--secondary{width:calc(196 * var(--h));background:#ffffffd9}
+  .header .nav__actions .btn--primary{width:calc(190 * var(--h))}
+  .nav__links{left:calc(470 * var(--h));gap:calc(60 * var(--h))}
+}
+
+/* hero */
+.hx{position:relative;background:var(--paper);overflow:hidden}
+.hx__photo{display:block;width:100%;height:20rem;object-fit:cover;object-position:60% 18%;
+  -webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}
+.hx__text{position:relative;z-index:2;padding:6.2rem 1.25rem 1rem}
+.hx .pill-label{display:inline-flex;margin:0;background:#ecf5e9;border:1px solid #89c396;font-weight:700;font-size:.78rem;padding:.4rem .9rem;gap:.5rem;border-radius:999px;text-transform:uppercase;color:var(--green-900)}
+.hx .flag{width:20px;height:14px}
+.hx h1{margin:1.1rem 0 0;font-size:clamp(2.3rem,9vw,3.4rem);line-height:1.04;color:var(--green-900)}
+.hx .lead{margin:1.2rem 0 0;font-size:1.06rem;line-height:1.5;color:#3d4b44;max-width:32rem}
+.hx__ctas{display:grid;gap:.7rem;margin-top:1.5rem;max-width:26rem}
+.hx__ctas .btn{min-height:54px;font-size:1.02rem;font-weight:700;justify-content:center;gap:.6rem}
+.hx__ctas .btn--primary{background:#047207}
+.hx__ctas .btn--secondary{background:#fff;color:#06140c;border-color:#4a6356}
+.hx__ctas .icon{width:1.25rem;height:1.25rem}
+.checks{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.7rem 1.5rem;font-size:.95rem;color:#2c3a33}
+.checks li{display:flex;align-items:center;gap:.5rem}
+.checks svg{width:1.2rem;height:1.2rem;fill:#17922f;flex:none}
+.hx__card{position:relative;z-index:3;padding:0 1.25rem 2rem}
+.hx__card .panel{margin:0 auto}
+.hx__card .panel p{margin:.4rem 0 .9rem;color:var(--ink-soft)}
+.hx__card .start-voice{margin-top:.6rem}
+.hx__card .start-voice:hover .mic{transform:scale(1.06)}
+.hx__card .mic{transition:transform .2s}
+
+@media (width>=900px){
+  .hx{height:clamp(640px,62vw,920px)}
+  .hx__photo{position:absolute;right:0;top:0;width:96%;height:100%;object-position:55% 16%;
+    -webkit-mask-image:linear-gradient(90deg,#0000 6%,#000 38%),linear-gradient(#000 70%,#0000);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,#0000 6%,#000 38%),linear-gradient(#000 70%,#0000);mask-composite:intersect;
+    animation:1.3s cubic-bezier(.2,.7,.2,1) both photo-in}
+  .hx__text{position:absolute;left:0;top:0;width:min(47%,40rem);padding:calc(var(--hdr,6.6rem) + 1.6rem) 0 0 max(3.6vw,1.5rem)}
+  .hx h1{font-size:clamp(2.6rem,4.9vw,5.2rem);margin-top:1.3rem}
+  .hx .lead{font-size:clamp(1.05rem,1.55vw,1.6rem);max-width:30em;margin-top:1.4rem}
+  .hx__ctas{max-width:none;width:max-content;margin-top:1.8rem}
+  .hx__ctas .btn{min-height:clamp(54px,4.4vw,66px);font-size:clamp(1rem,1.5vw,1.45rem);padding-inline:clamp(1.4rem,2.2vw,2.4rem)}
+  .hx .pill-label{font-size:clamp(.78rem,1.2vw,1.1rem)}
+  .checks{font-size:clamp(.9rem,1.1vw,1.2rem);margin-top:1.8rem}
+  .hx__card{position:absolute;right:3.2vw;top:30%;width:clamp(300px,30vw,440px);padding:0}
+  .hx__card .panel{max-width:none}
+}
+@media (width>=700px){:root{--hdr:calc(92 * var(--h))}}
+.hx__text>*{animation:.8s cubic-bezier(.2,.7,.2,1) both rise}
+.hx__text>:nth-child(2){animation-delay:.12s}.hx__text>:nth-child(3){animation-delay:.24s}
+.hx__text>:nth-child(4){animation-delay:.36s}.hx__text>:nth-child(5){animation-delay:.48s}
+.hx__card{animation:.9s cubic-bezier(.2,.7,.2,1) .4s both drift-in}
+
+/* green band under the hero */
+.band{background:linear-gradient(90deg,#0a4a26,#0e5e2f);color:#fff}
+.band ul{list-style:none;margin:0 auto;padding:1rem 1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem;max-width:80rem}
+.band li{display:flex;align-items:center;gap:.9rem;padding:.8rem .3rem;font-weight:600;line-height:1.25;font-size:.95rem}
+.band svg{width:2rem;height:2rem;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (width>=900px){
+  .band ul{grid-template-columns:repeat(4,1fr);gap:0;padding:clamp(1.4rem,2.2vw,2.4rem) 2rem}
+  .band li{justify-content:center;font-size:clamp(1rem,1.5vw,1.55rem);padding:.4rem 1rem}
+  .band li+li{border-left:1px solid #ffffff3d}
+  .band svg{width:clamp(2.3rem,3.2vw,3.4rem);height:clamp(2.3rem,3.2vw,3.4rem)}
+}
+
+/* FAQ */
+.faq{max-width:46rem;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.1rem;margin:.7rem 0}
+.faq summary{cursor:pointer;font-weight:700;padding:.9rem 0;color:var(--green-900);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--green-700)}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{margin:0 0 1rem;color:var(--ink-soft)}
+.legal{font-size:.9rem;opacity:.85;margin:.6rem 0 0}
+@media (prefers-reduced-motion:reduce){.hx__text>*,.hx__card,.hx__photo{animation:none}}
+
+#faq{padding-bottom:clamp(3rem,6vw,6rem)}
+@media (width>=900px){.checks{flex-wrap:nowrap;gap:.7rem clamp(1rem,1.6vw,2rem)}.checks li{white-space:nowrap}}
