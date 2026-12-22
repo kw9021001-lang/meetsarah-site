@@ -292,3 +292,8 @@
 .rq__err{min-height:1.3rem;margin:.6rem 0 0;color:#b3261e;font-weight:700;font-size:.9rem}
 .rq__go{width:100%;margin-top:.4rem}
 #rq-done .fx-btn{margin-top:.6rem}
+
+.rq__phone{display:grid;grid-template-columns:minmax(9.5rem,42%) 1fr;gap:.5rem;margin-top:.3rem}
+.rq__phone select,.rq__phone input{margin-top:0!important}
+.rq__hint{margin:.35rem 0 0;font-size:.8rem;color:var(--ink-soft);line-height:1.35}
+@media (max-width:420px){.rq__phone{grid-template-columns:1fr}}
