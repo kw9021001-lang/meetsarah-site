@@ -288,7 +288,7 @@
       <div id="rq-body">
         <h2 id="rq-title">Request a demo of Sarah</h2>
         <p class="rq__lead">Six quick questions. We read every request and reply on WhatsApp within one working day.</p>
-        <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <div class="rq__names"><label>First name<input name="first_name" autocomplete="given-name" required maxlength="39"></label><label>Last name<input name="last_name" autocomplete="family-name" required maxlength="40"></label></div>
         <label>Business name<input name="business" autocomplete="organization" required maxlength="100"></label>
         <label>Type of business<select name="trade" required><option value="">Choose one</option><option value="restaurant">Restaurant or food</option><option value="salon">Salon, barber or spa</option><option value="clinic">Clinic or healthcare</option><option value="hotel">Hotel or guest house</option><option value="real_estate">Real estate</option><option value="retail">Shop or online seller</option><option value="school">School or training</option><option value="professional">Law, accounting or consulting</option><option value="auto">Auto or mechanic</option><option value="other">Something else</option></select></label>
         <label for="rq-wa">Your WhatsApp number</label>
@@ -384,19 +384,21 @@ var CC=[["Nigeria","NG","234"],["Ghana","GH","233"],["Kenya","KE","254"],["South
 document.getElementById('rq-cc').innerHTML=CC.map(function(c,i){return '<option value="'+c[2]+'"'+(c[1]==='NG'&&i<7?' selected':'')+'>'+c[0]+' +'+c[2]+'</option>'}).join('');
 function fullNumber(dial,typed){var s=String(typed||'').trim(),n=s.replace(/\D/g,'');if(!n)return '';if(s.charAt(0)==='+')return '+'+n;if(n.indexOf('00')===0)return '+'+n.slice(2);return '+'+dial+n.replace(/^0+/,'');}
 function open(trade){f.reset();f.elements.cc.value='234';document.getElementById('rq-body').hidden=false;document.getElementById('rq-done').hidden=true;err.textContent='';
- if(trade)f.elements.trade.value=trade;opened=Date.now();if(d.showModal)d.showModal();else d.setAttribute('open','');setTimeout(function(){f.elements.name.focus()},50);}
+ if(trade)f.elements.trade.value=trade;opened=Date.now();if(d.showModal)d.showModal();else d.setAttribute('open','');setTimeout(function(){f.elements.first_name.focus()},50);}
 function close(){if(d.close)d.close();else d.removeAttribute('open');}
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-demo],a[data-trade],a[href="#request-demo"]');if(a){e.preventDefault();open(a.dataset.trade||'');}});
 if(location.hash==='#request-demo')open('');
 document.getElementById('rq-close').addEventListener('click',close);document.getElementById('rq-ok').addEventListener('click',close);
 d.addEventListener('click',function(e){if(e.target===d)close();});
 f.addEventListener('submit',function(e){e.preventDefault();err.textContent='';var v=f.elements;
- var body={name:v.name.value,business:v.business.value,trade:v.trade.value,whatsapp:fullNumber(v.cc.value,v.whatsapp.value),volume:v.volume.value,decider:(f.querySelector('input[name=decider]:checked')||{}).value||'',consent:v.consent.checked,company_site:v.company_site.value,t:Date.now()-opened};
+ var first=v.first_name.value.trim(),last=v.last_name.value.trim(),miss=!first?'first_name':!last?'last_name':'';
+ if(miss){err.textContent='Please tell us your '+miss.replace('_',' ')+'.';v[miss].focus();return;}
+ var body={name:first+' '+last,business:v.business.value,trade:v.trade.value,whatsapp:fullNumber(v.cc.value,v.whatsapp.value),volume:v.volume.value,decider:(f.querySelector('input[name=decider]:checked')||{}).value||'',consent:v.consent.checked,company_site:v.company_site.value,t:Date.now()-opened};
  go.disabled=true;go.textContent='Sending...';
  fetch(URL_,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
   go.disabled=false;go.textContent='Request my demo';
   if(x.ok){document.getElementById('rq-body').hidden=true;document.getElementById('rq-done').hidden=false;}
-  else{err.textContent=x.j.error||'Something went wrong. Please try again.';if(x.j.field&&v[x.j.field]&&v[x.j.field].focus)v[x.j.field].focus();}
+  else{err.textContent=x.j.error||'Something went wrong. Please try again.';if(x.j.field&&v[x.j.field]&&v[x.j.field].focus)v[x.j.field].focus();else if(x.j.field==='name')v.first_name.focus();}
  }).catch(function(){go.disabled=false;go.textContent='Request my demo';err.textContent='Could not send. Check your connection and try again.';});});
 })();</script>
 </body>
